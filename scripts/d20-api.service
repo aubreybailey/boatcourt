@@ -1,0 +1,22 @@
+[Unit]
+Description=d20 SRD strict-referee FastAPI service
+Documentation=https://github.com/aubreybailey/boatcourt
+After=network-online.target llama@huihui-qwen3.6-35b-abliterated.service llama@mxbai-embed-large.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/dnd
+EnvironmentFile=-/home/ubuntu/dnd/.env
+ExecStart=/home/ubuntu/dnd/.venv/bin/uvicorn src.api:app --host 0.0.0.0 --port 8090 --log-level info
+Restart=on-failure
+RestartSec=5
+StandardOutput=append:/home/ubuntu/dnd/data/processed/api.log
+StandardError=inherit
+# Don't kill in-flight streaming responses on stop
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,31 @@
+# Local env / secrets
+.env
+.env.local
+
+# Python virtual envs and bytecode
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+*.pyo
+
+# Source HTML — re-fetch via scripts/fetch_srd.sh
+data/srd_html/
+data/*.zip
+
+# Phase 2 + Phase 3 outputs — derived from Phase 1, regenerable
+data/processed/chunks.jsonl
+data/processed/chunks.jsonl.tmp
+data/db/
+
+# Logs
+*.log
+data/processed/*.log
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
+*~

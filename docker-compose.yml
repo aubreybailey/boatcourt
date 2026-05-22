@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  # The Vector Database: stores embedded text and table summaries.
+  chromadb:
+    image: chromadb/chroma:latest
+    container_name: d20_chromadb
+    ports:
+      - "8000:8000"
+    volumes:
+      - chroma_data:/chroma/chroma
+    restart: unless-stopped
+
+  # The Application Environment: where Python scripts run.
+  # LLM (generation + embeddings) is provided by an external OpenAI-compatible
+  # service reachable at LLM_BASE_URL (see .env / .env.example).
+  rag_app:
+    image: python:3.11-slim
+    container_name: d20_rag_app
+    depends_on:
+      - chromadb
+    env_file:
+      - .env
+    environment:
+      - CHROMA_HOST=chromadb
+      - CHROMA_PORT=8000
+    volumes:
+      - ./data/srd_html:/app/srd_html      # Input: raw SRD HTML files
+      - ./data/processed:/app/processed    # Output: cleaned Markdown files
+      - ./data/db:/app/db                  # Output: SQLite database
+      - ./src:/app/src                     # Python scripts
+      - ./requirements.txt:/app/requirements.txt
+    working_dir: /app
+    # Keep the container alive so scripts can be run via `docker compose exec`.
+    command: tail -f /dev/null
+
+volumes:
+  chroma_data:

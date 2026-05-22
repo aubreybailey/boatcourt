@@ -1,0 +1,8 @@
+beautifulsoup4>=4.12
+markdownify>=1.2
+openai>=1.40
+python-dotenv>=1.0
+tqdm>=4.66
+chromadb>=0.5
+fastapi>=0.115
+uvicorn[standard]>=0.30
